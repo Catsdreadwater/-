@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>网络生活中的道德现象与价值坚守</title>
+   <style>
+       /* 保持原有样式不变 */
+       * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+           font-family: "Microsoft YaHei", sans-serif;
+       }
+       
+       body {
+           background-color: #f5f7fa;
+           color: #333;
+           line-height: 1.6;
+       }
+       
+       header {
+           background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+           color: white;
+           text-align: center;
+           padding: 4rem 2rem;
+           position: relative;
+           overflow: hidden;
+       }
+       
+       header::before {
+           content: "";
+           position: absolute;
+           top: 0;
+           left: 0;
+           right: 0;
+           bottom: 0;
+           background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23000000" fill-opacity="0.1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,202.7C672,203,768,181,864,181.3C960,181,1056,203,1152,202.7C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom/cover no-repeat;
+       }
+       
+       .header-content {
+           position: relative;
+           z-index: 1;
+           max-width: 800px;
+           margin: 0 auto;
+       }
+       
+       h1 {
+           font-size: 3rem;
+           margin-bottom: 1rem;
+           text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+       }
+       
+       .subtitle {
+           font-size: 1.2rem;
+           margin-bottom: 2rem;
+           opacity: 0.9;
+       }
+       
+       .intro {
+           background-color: white;
+           padding: 2rem;
+           border-radius: 10px;
+           box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+           max-width: 800px;
+           margin: -3rem auto 3rem;
+           position: relative;
+           z-index: 2;
+       }
+       
+       section {
+           padding: 4rem 2rem;
+           max-width: 1200px;
+           margin: 0 auto;
+       }
+       
+       h2 {
+           text-align: center;
+           margin-bottom: 3rem;
+           color: #1a237e;
+           position: relative;
+       }
+       
+       h2::after {
+           content: "";
+           display: block;
+           width: 80px;
+           height: 4px;
+           background: #1a237e;
+           margin: 0.5rem auto;
+           border-radius: 2px;
+       }
+       
+       .cards-container {
+           display: flex;
+           flex-wrap: wrap;
+           gap: 2rem;
+           justify-content: center;
+       }
+       
+       .card {
+           background: white;
+           border-radius: 10px;
+           box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+           padding: 2rem;
+           flex: 1 1 300px;
+           max-width: 350px;
+           transition: transform 0.3s ease, box-shadow 0.3s ease;
+       }
+       
+       .card:hover {
+           transform: translateY(-10px);
+           box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+       }
+       
+       .card h3 {
+           color: #1a237e;
+           margin-bottom: 1rem;
+           display: flex;
+           align-items: center;
+       }
+       
+       .card h3 i {
+           margin-right: 0.5rem;
+           font-size: 1.5rem;
+       }
+       
+       .card-image {
+           width: 100%;
+           height: 180px;
+           object-fit: cover;
+           border-radius: 8px;
+           margin-bottom: 1rem;
+       }
+       
+       .case-study {
+           background-color: #e8eaf6;
+           padding: 3rem 2rem;
+           border-radius: 10px;
+           margin: 2rem 0;
+       }
+       
+       .case {
+           background: white;
+           padding: 1.5rem;
+           border-radius: 8px;
+           margin: 1.5rem 0;
+           box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+           display: flex;
+           flex-direction: column;
+       }
+       
+       .case-image {
+           width: 100%;
+           height: 200px;
+           object-fit: cover;
+           border-radius: 8px;
+           margin-bottom: 1rem;
+       }
+       
+       .case.positive {
+           border-left: 5px solid #4caf50;
+       }
+       
+       .case.negative {
+           border-left: 5px solid #f44336;
+       }
+       
+       .scenario {
+           background: white;
+           padding: 2rem;
+           border-radius: 10px;
+           box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+           margin: 2rem 0;
+       }
+       
+       .scenario-image {
+           width: 100%;
+           max-height: 300px;
+           object-fit: cover;
+           border-radius: 8px;
+           margin: 1rem 0;
+       }
+       
+       .options {
+           display: flex;
+           flex-wrap: wrap;
+           gap: 1rem;
+           margin: 1.5rem 0;
+       }
+       
+       .option {
+           flex: 1 1 200px;
+           padding: 1rem;
+           background: #e8eaf6;
+           border: 2px solid transparent;
+           border-radius: 8px;
+           cursor: pointer;
+           transition: all 0.3s ease;
+       }
+       
+       .option:hover {
+           background: #c5cae9;
+       }
+       
+       .option.selected {
+           background: #1a237e;
+           color: white;
+           border-color: #1a237e;
+       }
+       
+       .feedback {
+           margin-top: 1.5rem;
+           padding: 1rem;
+           border-radius: 8px;
+           display: none;
+       }
+       
+       .feedback.positive {
+           background: #e8f5e9;
+           border-left: 5px solid #4caf50;
+       }
+       
+       .feedback.negative {
+           background: #ffebee;
+           border-left: 5px solid #f44336;
+       }
+       
+       .values-guide {
+           background: #1a237e;
+           color: white;
+           padding: 3rem 2rem;
+           border-radius: 10px;
+           margin: 2rem 0;
+       }
+       
+       .values-list {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+           gap: 1.5rem;
+           margin-top: 2rem;
+       }
+       
+       .value-item {
+           background: rgba(255,255,255,0.1);
+           padding: 1.5rem;
+           border-radius: 8px;
+           text-align: center;
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+       }
+       
+       .value-icon {
+           font-size: 2.5rem;
+           margin-bottom: 1rem;
+       }
+       
+       .commitment {
+           background: white;
+           padding: 3rem 2rem;
+           border-radius: 10px;
+           box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+           text-align: center;
+       }
+       
+       .pledge-btn {
+           background: #1a237e;
+           color: white;
+           border: none;
+           padding: 1rem 2rem;
+           font-size: 1.1rem;
+           border-radius: 50px;
+           cursor: pointer;
+           margin: 2rem 0;
+           transition: background 0.3s ease;
+       }
+       
+       .pledge-btn:hover {
+           background: #283593;
+       }
+       
+       .pledge-text {
+           display: none;
+           margin-top: 2rem;
+           padding: 1.5rem;
+           background: #e8eaf6;
+           border-radius: 8px;
+           font-style: italic;
+       }
+       
+       .personal-info {
+           background: white;
+           padding: 2rem;
+           border-radius: 10px;
+           box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+           text-align: center;
+           margin: 2rem 0;
+       }
+       
+       .avatar {
+           width: 120px;
+           height: 120px;
+           border-radius: 50%;
+           object-fit: cover;
+           margin: 0 auto 1rem;
+           border: 5px solid #1a237e;
+       }
+       
+       .quiz-container {
+           background: white;
+           padding: 2rem;
+           border-radius: 10px;
+           box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+           margin: 2rem 0;
+       }
+       
+       .quiz-question {
+           margin-bottom: 2rem;
+           padding-bottom: 1.5rem;
+           border-bottom: 1px solid #e0e0e0;
+           display: none; /* 默认隐藏所有题目 */
+       }
+       
+       .quiz-question.active {
+           display: block; /* 只显示当前激活的题目 */
+       }
+       
+       .quiz-question:last-child {
+           border-bottom: none;
+       }
+       
+       .quiz-options {
+           display: flex;
+           flex-direction: column;
+           gap: 1rem;
+           margin: 1rem 0;
+       }
+       
+       .quiz-option {
+           padding: 1rem;
+           background: #f5f5f5;
+           border-radius: 8px;
+           cursor: pointer;
+           transition: all 0.3s ease;
+       }
+       
+       .quiz-option:hover {
+           background: #e0e0e0;
+       }
+       
+       .quiz-option.selected {
+           background: #1a237e;
+           color: white;
+       }
+       
+       .quiz-feedback {
+           margin-top: 1rem;
+           padding: 1rem;
+           border-radius: 8px;
+           display: none;
+       }
+       
+       .quiz-feedback.correct {
+           background: #e8f5e9;
+           border-left: 5px solid #4caf50;
+       }
+       
+       .quiz-feedback.incorrect {
+           background: #ffebee;
+           border-left: 5px solid #f44336;
+       }
+       
+       .quiz-navigation {
+           display: flex;
+           justify-content: space-between;
+           margin-top: 2rem;
+       }
+       
+       .quiz-btn {
+           background: #1a237e;
+           color: white;
+           border: none;
+           padding: 0.8rem 1.5rem;
+           border-radius: 5px;
+           cursor: pointer;
+           transition: background 0.3s ease;
+       }
+       
+       .quiz-btn:disabled {
+           background: #ccc;
+           cursor: not-allowed;
+       }
+       
+       .quiz-btn:hover:not(:disabled) {
+           background: #283593;
+       }
+       
+       .quiz-progress {
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+           margin-bottom: 2rem;
+       }
+       
+       .progress-bar {
+           flex-grow: 1;
+           height: 10px;
+           background: #e0e0e0;
+           border-radius: 5px;
+           margin: 0 1rem;
+           overflow: hidden;
+       }
+       
+       .progress-fill {
+           height: 100%;
+           background: #1a237e;
+           width: 0%;
+           transition: width 0.5s ease;
+       }
+       
+       .quiz-results {
+           display: none;
+           background: #e8f5e9;
+           padding: 2rem;
+           border-radius: 10px;
+           text-align: center;
+           margin-top: 2rem;
+       }
+       
+       .score-display {
+           font-size: 2rem;
+           font-weight: bold;
+           color: #1a237e;
+           margin: 1rem 0;
+       }
+       
+       .restart-btn {
+           background: #1a237e;
+           color: white;
+           border: none;
+           padding: 0.8rem 1.5rem;
+           border-radius: 5px;
+           cursor: pointer;
+           margin-top: 1rem;
+       }
+       
+       footer {
+           background: #1a237e;
+           color: white;
+           text-align: center;
+           padding: 2rem;
+           margin-top: 4rem;
+       }
+       
+       @media (max-width: 768px) {
+           h1 {
+               font-size: 2.2rem;
+           }
+           
+           .intro {
+               margin: -2rem 1rem 2rem;
+           }
+           
+           .case {
+               flex-direction: column;
+           }
+           
+           .options, .quiz-options {
+               flex-direction: column;
+           }
+       }
+       
+       @keyframes fadeIn {
+           from { opacity: 0; }
+           to { opacity: 1; }
+       }
+       
+       .floating-nav {
+           position: fixed;
+           top: 50%;
+           right: 20px;
+           transform: translateY(-50%);
+           background: white;
+           border-radius: 50px;
+           padding: 10px;
+           box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+           z-index: 1000;
+       }
+       
+       .nav-item {
+           display: block;
+           width: 40px;
+           height: 40px;
+           margin: 10px 0;
+           border-radius: 50%;
+           background: #e8eaf6;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           cursor: pointer;
+           transition: all 0.3s ease;
+       }
+       
+       .nav-item:hover, .nav-item.active {
+           background: #1a237e;
+           color: white;
+       }
+       
+       .moral-meter {
+           background: white;
+           padding: 2rem;
+           border-radius: 10px;
+           box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+           margin: 2rem 0;
+           text-align: center;
+       }
+       
+       .meter-container {
+           height: 30px;
+           background: #e0e0e0;
+           border-radius: 15px;
+           margin: 1rem 0;
+           overflow: hidden;
+       }
+       
+       .meter-fill {
+           height: 100%;
+           background: linear-gradient(90deg, #f44336, #ff9800, #4caf50);
+           width: 50%;
+           transition: width 0.5s ease;
+       }
+       
+       .meter-labels {
+           display: flex;
+           justify-content: space-between;
+           margin-top: 0.5rem;
+       }
+       
+       .interactive-element {
+           background: white;
+           padding: 2rem;
+           border-radius: 10px;
+           box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+           margin: 2rem 0;
+       }
+       
+       .drag-drop-container {
+           display: flex;
+           gap: 2rem;
+           margin: 2rem 0;
+           flex-wrap: wrap;
+       }
+       
+       .drag-column {
+           flex: 1;
+           background: #e8eaf6;
+           border-radius: 10px;
+           padding: 1.5rem;
+           min-height: 300px;
+           min-width: 250px;
+           transition: background 0.3s ease;
+       }
+       
+       .drag-column.highlight {
+           background: #c5cae9;
+       }
+       
+       .drag-item {
+           background: white;
+           padding: 1rem;
+           margin: 0.5rem 0;
+           border-radius: 8px;
+           cursor: move;
+           box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+           transition: transform 0.2s ease;
+       }
+       
+       .drag-item.dragging {
+           opacity: 0.7;
+           transform: scale(1.02);
+       }
+       
+       .success-message {
+           display: none;
+           background: #e8f5e9;
+           padding: 1rem;
+           border-radius: 8px;
+           margin-top: 1rem;
+           text-align: center;
+       }
+   </style>
+</head>
+<body>
+   <div class="floating-nav">
+       <div class="nav-item active" data-section="phenomena">1</div>
+       <div class="nav-item" data-section="quiz">2</div>
+       <div class="nav-item" data-section="case-studies">3</div>
+       <div class="nav-item" data-section="interactive">4</div>
+       <div class="nav-item" data-section="values">5</div>
+       <div class="nav-item" data-section="personal">6</div>
+       <div class="nav-item" data-section="commitment">7</div>
+   </div>
+   
+   <header>
+       <div class="header-content">
+           <h1>网络生活中的道德现象与价值坚守</h1>
+           <p class="subtitle">数字时代的伦理思考与行为选择</p>
+       </div>
+   </header>
+   
+   <div class="intro">
+       <p>在数字化浪潮席卷全球的今天，网络已成为我们生活的重要组成部分。然而，虚拟空间中的道德失范现象日益凸显，如何在网络生活中坚守核心价值，成为每个人面临的现实课题。本网页将通过案例展示、互动体验和价值引导，帮助我们思考网络生活中的道德选择。</p>
+   </div>
+   
+   <section id="phenomena">
+       <h2>网络道德现象面面观</h2>
+       <div class="cards-container">
+           <div class="card">
+               <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="隐私侵犯" class="card-image">
+               <h3><i>🔍</i> 隐私侵犯</h3>
+               <p>个人信息被随意收集、泄露和滥用，用户隐私权面临严峻挑战。数据安全成为网络时代的重要议题。</p>
+           </div>
+           <div class="card">
+               <img src="https://images.unsplash.com/photo-1589652717521-10c0d092dea9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="网络暴力" class="card-image">
+               <h3><i>💬</i> 网络暴力</h3>
+               <p>匿名环境下，语言攻击、人肉搜索等行为对他人造成心理伤害。网络文明呼唤理性表达。</p>
+           </div>
+           <div class="card">
+               <img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="信息茧房" class="card-image">
+               <h3><i>📱</i> 信息茧房</h3>
+               <p>算法推荐强化固有观点，限制多元信息接触，加剧社会分化。开放思维是打破茧房的关键。</p>
+           </div>
+           <div class="card">
+               <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="知识产权侵犯" class="card-image">
+               <h3><i>🔄</i> 知识产权侵犯</h3>
+               <p>数字内容被随意复制、传播，原创者权益得不到保障。尊重创新是网络文明的基础。</p>
+           </div>
+           <div class="card">
+               <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="虚假信息" class="card-image">
+               <h3><i>🤥</i> 虚假信息</h3>
+               <p>谣言、假新闻快速传播，扰乱公共秩序，误导公众判断。信息素养是抵御虚假信息的屏障。</p>
+           </div>
+           <div class="card">
+               <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="网络沉迷" class="card-image">
+               <h3><i>🎮</i> 网络沉迷</h3>
+               <p>过度使用网络导致现实社交能力下降，影响身心健康。数字节制是健康网络生活的保障。</p>
+           </div>
+       </div>
+   </section>
+   
+   <section id="quiz">
+       <h2>网络道德选择题</h2>
+       <div class="quiz-container">
+           <div class="quiz-progress">
+               <span>已完成: <span id="completed-count">0</span>/5</span>
+               <div class="progress-bar">
+                   <div class="progress-fill" id="progress-fill"></div>
+               </div>
+               <span id="score-text">得分: 0/5</span>
+           </div>
+           
+           <!-- 第一题 -->
+           <div class="quiz-question active" id="question1">
+               <h3>1. 你在社交媒体上看到一位朋友分享了一篇未经证实的健康信息，你会：</h3>
+               <div class="quiz-options">
+                   <div class="quiz-option" data-value="A">立即分享给更多朋友，以防他们不知道</div>
+                   <div class="quiz-option" data-value="B">先查证信息来源和真实性</div>
+                   <div class="quiz-option" data-value="C">点个赞表示支持</div>
+                   <div class="quiz-option" data-value="D">留言批评朋友传播不实信息</div>
+               </div>
+               <div class="quiz-feedback correct" id="feedback1-correct">
+                   <h4>✓ 正确选择</h4>
+                   <p>先查证信息来源和真实性是负责任的网络行为。在分享任何信息前，尤其是涉及健康的内容，核实其真实性至关重要，可以防止虚假信息的传播。</p>
+               </div>
+               <div class="quiz-feedback incorrect" id="feedback1-incorrect">
+                   <h4>⚠ 需要改进</h4>
+                   <p>立即分享未经证实的信息可能助长虚假内容的传播。即使是出于好意，我们也应该先核实信息的真实性，避免成为谣言的传播者。</p>
+               </div>
+               <div class="quiz-navigation">
+                   <button class="quiz-btn prev-btn" disabled>上一题</button>
+                   <button class="quiz-btn next-btn">下一题</button>
+               </div>
+           </div>
+           
+           <!-- 第二题 -->
+           <div class="quiz-question" id="question2">
+               <h3>2. 你在网上购买了一款软件，发现可以轻松破解使用付费功能，你会：</h3>
+               <div class="quiz-options">
+                   <div class="quiz-option" data-value="A">使用破解版，节省开支</div>
+                   <div class="quiz-option" data-value="B">购买正版，支持开发者</div>
+                   <div class="quiz-option" data-value="C">告诉朋友如何破解</div>
+                   <div class="quiz-option" data-value="D">向软件公司报告漏洞</div>
+               </div>
+               <div class="quiz-feedback correct" id="feedback2-correct">
+                   <h4>✓ 正确选择</h4>
+                   <p>购买正版软件是对开发者劳动成果的尊重，也是维护知识产权的重要表现。向软件公司报告漏洞也是负责任的行为，有助于改进产品安全性。</p>
+               </div>
+               <div class="quiz-feedback incorrect" id="feedback2-incorrect">
+                   <h4>⚠ 需要改进</h4>
+                   <p>使用破解软件侵犯了开发者的知识产权，长期来看会打击创新积极性。尊重知识产权是网络文明的重要基础。</p>
+               </div>
+               <div class="quiz-navigation">
+                   <button class="quiz-btn prev-btn">上一题</button>
+                   <button class="quiz-btn next-btn">下一题</button>
+               </div>
+           </div>
+           
+           <!-- 第三题 -->
+           <div class="quiz-question" id="question3">
+               <h3>3. 你在论坛上看到有人发表了与你截然不同的观点，并且获得了大量点赞，你会：</h3>
+               <div class="quiz-options">
+                   <div class="quiz-option" data-value="A">立即反驳，指出对方的错误</div>
+                   <div class="quiz-option" data-value="B">理性讨论，尊重不同观点</div>
+                   <div class="quiz-option" data-value="C">无视这条内容</div>
+                   <div class="quiz-option" data-value="D">举报这条内容，认为它有问题</div>
+               </div>
+               <div class="quiz-feedback correct" id="feedback3-correct">
+                   <h4>✓ 正确选择</h4>
+                   <p>理性讨论、尊重不同观点是网络交流的基本原则。网络空间应该是多元观点交流的平台，而不是互相攻击的战场。</p>
+               </div>
+               <div class="quiz-feedback incorrect" id="feedback3-incorrect">
+                   <h4>⚠ 需要改进</h4>
+                   <p>立即反驳或举报不同观点可能会限制思想的多样性。网络空间应该包容多元声音，只要不违反法律和道德底线，不同观点都应有表达空间。</p>
+               </div>
+               <div class="quiz-navigation">
+                   <button class="quiz-btn prev-btn">上一题</button>
+                   <button class="quiz-btn next-btn">下一题</button>
+               </div>
+           </div>
+           
+           <!-- 第四题 -->
+           <div class="quiz-question" id="question4">
+               <h3>4. 你发现一个同学的社交媒体账号被盗，盗号者正在向好友索要钱财，你会：</h3>
+               <div class="quiz-options">
+                   <div class="quiz-option" data-value="A">立即联系该同学的其他联系方式告知情况</div>
+                   <div class="quiz-option" data-value="B">在社交媒体上公开提醒大家</div>
+                   <div class="quiz-option" data-value="C">向平台举报该账号异常</div>
+                   <div class="quiz-option" data-value="D">以上所有</div>
+               </div>
+               <div class="quiz-feedback correct" id="feedback4-correct">
+                   <h4>✓ 正确选择</h4>
+                   <p>采取多种方式帮助同学是负责任的行为。立即联系同学、公开提醒他人和向平台举报都是有效的应对措施，可以最大限度地减少损失。</p>
+               </div>
+               <div class="quiz-feedback incorrect" id="feedback4-incorrect">
+                   <h4>⚠ 需要改进</h4>
+                   <p>面对这种情况，我们应该采取积极行动帮助同学。仅仅忽视或采取单一措施可能无法有效阻止诈骗行为，导致更多人受骗。</p>
+               </div>
+               <div class="quiz-navigation">
+                   <button class="quiz-btn prev-btn">上一题</button>
+                   <button class="quiz-btn next-btn">下一题</button>
+               </div>
+           </div>
+           
+           <!-- 第五题 -->
+           <div class="quiz-question" id="question5">
+               <h3>5. 你在网上看到一则关于某知名人士的负面消息，来源不明但内容吸引眼球，你会：</h3>
+               <div class="quiz-options">
+                   <div class="quiz-option" data-value="A">立即转发，增加自己的关注度</div>
+                   <div class="quiz-option" data-value="B">先核实信息来源和真实性</div>
+                   <div class="quiz-option" data-value="C">保存下来私下与朋友分享</div>
+                   <div class="quiz-option" data-value="D">留言批评该知名人士</div>
+               </div>
+               <div class="quiz-feedback correct" id="feedback5-correct">
+                   <h4>✓ 正确选择</h4>
+                   <p>在传播任何关于他人的信息前，尤其是负面消息，核实真实性是基本的网络道德。不负责任的传播可能对他人造成不可挽回的伤害。</p>
+               </div>
+               <div class="quiz-feedback incorrect" id="feedback5-incorrect">
+                   <h4>⚠ 需要改进</h4>
+                   <p>传播未经核实的负面消息可能涉及侵犯他人名誉权，即使是私下分享也可能造成不良影响。我们应该对网络信息保持审慎态度。</p>
+               </div>
+               <div class="quiz-navigation">
+                   <button class="quiz-btn prev-btn">上一题</button>
+                   <button class="quiz-btn submit-btn">提交答案</button>
+               </div>
+           </div>
+           
+           <div class="quiz-results" id="quiz-results">
+               <h3>测试完成!</h3>
+               <p>你的网络道德素养得分:</p>
+               <div class="score-display" id="final-score">0/5</div>
+               <p id="result-message">根据你的选择，我们发现你在网络道德方面还有提升空间。继续学习，你会做得更好!</p>
+               <button class="restart-btn" id="restart-btn">重新测试</button>
+           </div>
+       </div>
+   </section>
+   
+   <section id="interactive-element">
+       <h2>道德决策模拟</h2>
+       <div class="interactive-element">
+           <h3>情景：网络信息传播</h3>
+           <p>你在社交媒体上看到一则令人震惊的消息：某知名食品企业产品检测出有害物质。消息来源不明，但已被多人转发。此时你会：</p>
+           
+           <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="社交媒体信息传播" class="scenario-image">
+           
+           <div class="options">
+               <div class="option" data-value="1">立即转发，提醒亲朋好友注意</div>
+               <div class="option" data-value="2">先查证信息来源和真实性</div>
+               <div class="option" data-value="3">不予理会，认为与自己无关</div>
+               <div class="option" data-value="4">举报该信息，防止虚假传播</div>
+           </div>
+           
+           <div class="feedback positive" id="feedback-2">
+               <h4>✓ 理性选择</h4>
+               <p>在信息爆炸的时代，核实信息真实性是负责任的网络行为。你避免了可能传播虚假信息造成的负面影响，体现了审慎和负责任的网络素养。</p>
+           </div>
+           
+           <div class="feedback negative" id="feedback-1">
+               <h4>⚠ 风险行为</h4>
+               <p>未经核实的转发可能助长虚假信息传播，造成不必要的公众恐慌，甚至损害企业声誉。网络传播需要谨慎，避免成为谣言的"二传手"。</p>
+           </div>
+           
+           <div class="feedback negative" id="feedback-3">
+               <h4>⚠ 消极应对</h4>
+               <p>虽然避免了传播风险，但完全置身事外可能错失了阻止虚假信息扩散的机会。作为网络社会的一员，我们都有维护信息环境健康的责任。</p>
+           </div>
+           
+           <div class="feedback positive" id="feedback-4">
+               <h4>✓ 积极负责</h4>
+               <p>主动举报可疑信息，体现了你对网络环境负责任的态度。这种行为有助于净化网络空间，防止虚假信息造成更大范围的负面影响。</p>
+           </div>
+       </div>
+       
+       <div class="moral-meter">
+           <h3>网络道德水平评估</h3>
+           <p>根据你的选择，评估你的网络道德水平：</p>
+           <div class="meter-container">
+               <div class="meter-fill" id="moral-meter-fill"></div>
+           </div>
+           <div class="meter-labels">
+               <span>需要改进</span>
+               <span>一般水平</span>
+               <span>优秀表现</span>
+           </div>
+           <p id="moral-feedback">请完成上面的选择题和情景模拟来评估你的网络道德水平</p>
+       </div>
+       
+       <div class="interactive-element">
+           <h3>网络行为分类</h3>
+           <p>请将以下行为拖拽到正确的分类中：</p>
+           <div class="drag-drop-container">
+               <div class="drag-column" id="ethical-column">
+                   <h4>道德行为</h4>
+               </div>
+               <div class="drag-column" id="unethical-column">
+                   <h4>不道德行为</h4>
+               </div>
+           </div>
+           <!-- 可拖拽的项目 -->
+           <div class="drag-items-pool" style="margin-top: 20px;">
+               <div class="drag-item" draggable="true" data-category="ethical">尊重他人隐私</div>
+               <div class="drag-item" draggable="true" data-category="ethical">传播真实信息</div>
+               <div class="drag-item" draggable="true" data-category="unethical">网络欺凌</div>
+               <div class="drag-item" draggable="true" data-category="unethical">侵犯知识产权</div>
+               <div class="drag-item" draggable="true" data-category="ethical">文明理性讨论</div>
+               <div class="drag-item" draggable="true" data-category="unethical">传播网络谣言</div>
+           </div>
+           <div class="success-message" id="drag-success">
+               <h4>✓ 分类正确！</h4>
+               <p>你已成功识别道德与不道德的网络行为。</p>
+           </div>
+       </div>
+   </section>
+   
+   <section id="case-studies">
+       <h2>道德案例剖析</h2>
+       <div class="case-study">
+           <div class="case positive">
+               <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="网络互助平台" class="case-image">
+               <h3>正面案例：网络互助平台</h3>
+               <p>某社交平台用户自发组织"网络互助小组"，为有需要的人提供心理支持、信息分享和实际帮助。参与者遵循"尊重、保密、非评判"原则，形成了积极健康的网络社区文化。</p>
+               <p><strong>价值体现：</strong> 互助精神、尊重隐私、社会责任</p>
+           </div>
+           
+           <div class="case negative">
+               <img src="https://images.unsplash.com/photo-1588681664899-f142ff2dc9b1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="网络谣言传播" class="case-image">
+               <h3>反面案例：网络谣言传播</h3>
+               <p>某知名博主为博取流量，编造"专家称某种食物致癌"的虚假信息，引发公众恐慌，导致相关产业受损。尽管事后被证实为谣言，但造成的负面影响已难以挽回。</p>
+               <p><strong>道德缺失：</strong> 诚信缺失、社会责任淡漠、利益至上</p>
+           </div>
+           
+           <div class="case positive">
+               <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="开源软件社区" class="case-image">
+               <h3>正面案例：开源软件社区</h3>
+               <p>全球开发者自愿参与开源项目，共享代码、互相评审、协作改进，形成了"我为人人，人人为我"的网络协作生态，推动了技术创新和知识传播。</p>
+               <p><strong>价值体现：</strong> 共享精神、协作共赢、技术向善</p>
+           </div>
+       </div>
+   </section>
+   
+   <section id="values">
+       <h2>网络价值坚守指南</h2>
+       <div class="values-guide">
+           <p>在虚拟与现实交织的网络空间中，我们需要坚守以下核心价值：</p>
+           
+           <div class="values-list">
+               <div class="value-item">
+                   <div class="value-icon">🙏</div>
+                   <h3>尊重</h3>
+                   <p>尊重他人隐私、观点和数字权利，保持文明交流。</p>
+               </div>
+               <div class="value-item">
+                   <div class="value-icon">💼</div>
+                   <h3>责任</h3>
+                   <p>对自己的网络言行负责，考虑行为的社会影响。</p>
+               </div>
+               <div class="value-item">
+                   <div class="value-icon">🤝</div>
+                   <h3>诚信</h3>
+                   <p>传播真实信息，抵制虚假内容和网络欺诈。</p>
+               </div>
+               <div class="value-item">
+                   <div class="value-icon">🌍</div>
+                   <h3>包容</h3>
+                   <p>接纳多元观点，避免极端化和信息茧房。</p>
+               </div>
+               <div class="value-item">
+                   <div class="value-icon">📚</div>
+                   <h3>共享</h3>
+                   <p>促进知识共享，尊重知识产权，推动网络文明进步。</p>
+               </div>
+               <div class="value-item">
+                   <div class="value-icon">🧘</div>
+                   <h3>自律</h3>
+                   <p>合理使用网络，保持线上线下生活的平衡。</p>
+               </div>
+           </div>
+       </div>
+   </section>
+   
+   <section id="personal">
+       <h2>个人信息</h2>
+       <div class="personal-info">
+           <h3>葛雨彤</h3>
+           <p>学号：1337335</p>
+           <p>课程：我与社会</p>
+           <p>作业类型：期末创意作业</p>
+           <p>通过本网页，我希望能引发大家对网络道德现象的思考，并在虚拟空间中坚守我们的核心价值观。</p>
+       </div>
+   </section>
+   
+   <section id="commitment">
+       <h2>我的网络道德承诺</h2>
+       <div class="commitment">
+           <p>网络空间是我们共同的精神家园，维护清朗网络环境是每个人的责任。</p>
+           <button class="pledge-btn">作出我的承诺</button>
+           
+           <div class="pledge-text">
+               <p>我承诺：</p>
+               <p>在网络生活中坚守道德底线，传播正能量；</p>
+               <p>尊重他人权利，抵制网络暴力和侵犯隐私行为；</p>
+               <p>审慎传播信息，不造谣、不信谣、不传谣；</p>
+               <p>合理使用网络，保持理性思考和独立判断；</p>
+               <p>为构建清朗、健康、文明的网络空间贡献力量！</p>
+           </div>
+       </div>
+   </section>
+   
+   <footer>
+       <p>网络生活中的道德现象与价值坚守 | 创意作业</p>
+       <p>葛雨彤 1337335 我与社会W05</p>
+       <p>© 2025 数字伦理与网络文明研究</p>
+   </footer>
+   
+   <script>
+       // 选择题逻辑优化 - 分步展示
+       const correctAnswers = {
+           'question1': 'B',
+           'question2': 'B',
+           'question3': 'B',
+           'question4': 'D',
+           'question5': 'B'
+       };
+       
+       let completedQuestions = 0;
+       let score = 0;
+       let currentQuestion = 1;
+       const totalQuestions = 5;
+       
+       // 初始化显示第一题
+       showQuestion(currentQuestion);
+       
+       // 显示指定题目
+       function showQuestion(num) {
+           // 隐藏所有题目
+           document.querySelectorAll('.quiz-question').forEach(question => {
+               question.classList.remove('active');
+           });
+           
+           // 显示当前题目
+           const question = document.getElementById(`question${num}`);
+           question.classList.add('active');
+           
+           // 更新按钮状态
+           updateNavButtons();
+       }
+       
+       // 更新导航按钮状态
+       function updateNavButtons() {
+           // 上一题按钮
+           document.querySelectorAll('.prev-btn').forEach(btn => {
+               btn.disabled = currentQuestion === 1;
+           });
+           
+           // 下一题按钮
+           document.querySelectorAll('.next-btn').forEach(btn => {
+               btn.style.display = currentQuestion === totalQuestions ? 'none' : 'inline-block';
+           });
+           
+           // 滚动到当前题目
+           document.getElementById(`question${currentQuestion}`).scrollIntoView({
+               behavior: 'smooth'
+           });
+       }
+       
+       // 上一题/下一题按钮事件
+       document.querySelectorAll('.prev-btn').forEach(btn => {
+           btn.addEventListener('click', () => {
+               if (currentQuestion > 1) {
+                   currentQuestion--;
+                   showQuestion(currentQuestion);
+               }
+           });
+       });
+       
+       document.querySelectorAll('.next-btn').forEach(btn => {
+           btn.addEventListener('click', () => {
+               if (currentQuestion < totalQuestions) {
+                   // 检查当前题是否已回答
+                   const currentQ = document.getElementById(`question${currentQuestion}`);
+                   if (!currentQ.classList.contains('answered')) {
+                       alert('请先回答当前问题');
+                       return;
+                   }
+                   
+                   currentQuestion++;
+                   showQuestion(currentQuestion);
+               }
+           });
+       });
+       
+       // 提交按钮事件
+       document.querySelector('.submit-btn').addEventListener('click', () => {
+           // 检查最后一题是否已回答
+           const lastQ = document.getElementById(`question${totalQuestions}`);
+           if (!lastQ.classList.contains('answered')) {
+               alert('请先回答当前问题');
+               return;
+           }
+           
+           // 显示结果
+           document.querySelector('.quiz-results').style.display = 'block';
+           document.getElementById('final-score').textContent = `${score}/${totalQuestions}`;
+           
+           // 更新结果消息
+           const resultMsg = document.getElementById('result-message');
+           if (score === totalQuestions) {
+               resultMsg.textContent = '太棒了！你拥有非常高的网络道德素养，继续保持！';
+           } else if (score >= 3) {
+               resultMsg.textContent = '不错！你具备基本的网络道德意识，但仍有提升空间。';
+           } else {
+               resultMsg.textContent = '看来你需要更多地关注网络道德问题，提升自己的数字素养。';
+           }
+           
+           // 滚动到结果
+           document.querySelector('.quiz-results').scrollIntoView({
+               behavior: 'smooth'
+           });
+       });
+       
+       // 重新测试按钮
+       document.getElementById('restart-btn').addEventListener('click', () => {
+           // 重置状态
+           completedQuestions = 0;
+           score = 0;
+           currentQuestion = 1;
+           
+           // 重置UI
+           document.querySelectorAll('.quiz-question').forEach(question => {
+               question.classList.remove('answered');
+               question.querySelectorAll('.quiz-option').forEach(option => {
+                   option.classList.remove('selected');
+               });
+               question.querySelectorAll('.quiz-feedback').forEach(feedback => {
+                   feedback.style.display = 'none';
+               });
+           });
+           
+           document.getElementById('completed-count').textContent = '0';
+           document.getElementById('score-text').textContent = '得分: 0/5';
+           document.getElementById('progress-fill').style.width = '0%';
+           document.querySelector('.quiz-results').style.display = 'none';
+           
+           // 显示第一题
+           showQuestion(1);
+       });
+       
+       // 选择题选项点击事件
+       document.querySelectorAll('.quiz-option').forEach(option => {
+           option.addEventListener('click', function() {
+               const question = this.closest('.quiz-question');
+               const questionId = question.id;
+               
+               // 如果已经回答过此题，则不再处理
+               if (question.classList.contains('answered')) return;
+               
+               // 选中当前选项
+               question.querySelectorAll('.quiz-option').forEach(opt => {
+                   opt.classList.remove('selected');
+               });
+               this.classList.add('selected');
+               
+               // 标记此题已回答
+               question.classList.add('answered');
+               
+               // 判断答案是否正确
+               const selectedValue = this.getAttribute('data-value');
+               const isCorrect = selectedValue === correctAnswers[questionId];
+               
+               // 显示反馈
+               const correctFeedback = document.getElementById(`${questionId}-correct`);
+               const incorrectFeedback = document.getElementById(`${questionId}-incorrect`);
+               
+               if (isCorrect) {
+                   correctFeedback.style.display = 'block';
+                   score++;
+               } else {
+                   incorrectFeedback.style.display = 'block';
+               }
+               
+               // 更新进度
+               completedQuestions++;
+               document.getElementById('completed-count').textContent = completedQuestions;
+               document.getElementById('score-text').textContent = `得分: ${score}/${totalQuestions}`;
+               document.getElementById('progress-fill').style.width = `${(completedQuestions / totalQuestions) * 100}%`;
+           });
+       });
+       
+       // 拖拽功能优化
+       const dragItems = document.querySelectorAll('.drag-item');
+       const dragColumns = document.querySelectorAll('.drag-column');
+       let draggedItem = null;
+       
+       // 为每个可拖拽项添加事件监听
+       dragItems.forEach(item => {
+           item.addEventListener('dragstart', function() {
+               draggedItem = this;
+               setTimeout(() => {
+                   this.classList.add('dragging');
+               }, 0);
+           });
+           
+           item.addEventListener('dragend', function() {
+               this.classList.remove('dragging');
+               draggedItem = null;
+               checkDragSuccess(); // 检查是否全部正确
+           });
+       });
+       
+       // 为每个列添加事件监听
+       dragColumns.forEach(column => {
+           column.addEventListener('dragover', function(e) {
+               e.preventDefault();
+               this.classList.add('highlight');
+           });
+           
+           column.addEventListener('dragleave', function() {
+               this.classList.remove('highlight');
+           });
+           
+           column.addEventListener('drop', function(e) {
+               e.preventDefault();
+               this.classList.remove('highlight');
+               
+               if (draggedItem) {
+                   // 添加到目标列
+                   this.appendChild(draggedItem);
+               }
+           });
+       });
+       
+       // 检查拖拽是否全部正确
+       function checkDragSuccess() {
+           let allCorrect = true;
+           
+           // 检查道德行为列
+           const ethicalColumn = document.getElementById('ethical-column');
+           ethicalColumn.querySelectorAll('.drag-item').forEach(item => {
+               if (item.getAttribute('data-category') !== 'ethical') {
+                   allCorrect = false;
+               }
+           });
+           
+           // 检查不道德行为列
+           const unethicalColumn = document.getElementById('unethical-column');
+           unethicalColumn.querySelectorAll('.drag-item').forEach(item => {
+               if (item.getAttribute('data-category') !== 'unethical') {
+                   allCorrect = false;
+               }
+           });
+           
+           // 检查是否所有项目都已被拖动
+           const totalItems = dragItems.length;
+           const placedItems = ethicalColumn.querySelectorAll('.drag-item').length +
+                              unethicalColumn.querySelectorAll('.drag-item').length;
+           
+           // 如果全部正确且所有项目都已放置
+           if (allCorrect && placedItems === totalItems) {
+               document.getElementById('drag-success').style.display = 'block';
+           } else {
+               document.getElementById('drag-success').style.display = 'none';
+           }
+       }
+       
+       // 情景模拟选项点击
+       document.querySelectorAll('.option').forEach(option => {
+           option.addEventListener('click', function() {
+               // 移除其他选项的选中状态
+               document.querySelectorAll('.option').forEach(opt => {
+                   opt.classList.remove('selected');
+               });
+               
+               // 添加当前选项的选中状态
+               this.classList.add('selected');
+               
+               // 隐藏所有反馈
+               document.querySelectorAll('.feedback').forEach(feedback => {
+                   feedback.style.display = 'none';
+               });
+               
+               // 显示对应反馈
+               const value = this.getAttribute('data-value');
+               const feedback = document.getElementById(`feedback-${value}`);
+               if (feedback) {
+                   feedback.style.display = 'block';
+                   
+                   // 更新道德计量器
+                   updateMoralMeter(value);
+               }
+           });
+       });
+       
+       // 更新道德计量器
+       function updateMoralMeter(choiceValue) {
+           let percentage = 50; // 默认值
+           
+           // 根据选择更新百分比
+           switch(choiceValue) {
+               case '1':
+                   percentage = 30;
+                   document.getElementById('moral-feedback').textContent = '你的选择可能会传播不实信息，需要提高信息素养。';
+                   break;
+               case '2':
+                   percentage = 90;
+                   document.getElementById('moral-feedback').textContent = '优秀的选择！核实信息是负责任的网络行为。';
+                   break;
+               case '3':
+                   percentage = 50;
+                   document.getElementById('moral-feedback').textContent = '你的选择避免了传播风险，但缺乏积极参与网络治理的意识。';
+                   break;
+               case '4':
+                   percentage = 80;
+                   document.getElementById('moral-feedback').textContent = '很好的选择！积极维护网络环境是每个网民的责任。';
+                   break;
+           }
+           
+           // 更新计量器显示
+           document.getElementById('moral-meter-fill').style.width = `${percentage}%`;
+       }
+       
+       // 承诺按钮点击事件
+       document.querySelector('.pledge-btn').addEventListener('click', function() {
+           const pledgeText = document.querySelector('.pledge-text');
+           pledgeText.style.display = pledgeText.style.display === 'block' ? 'none' : 'block';
+       });
+       
+       // 浮动导航菜单
+       document.querySelectorAll('.nav-item').forEach(item => {
+           item.addEventListener('click', function() {
+               // 移除其他项目的活跃状态
+               document.querySelectorAll('.nav-item').forEach(nav => {
+                   nav.classList.remove('active');
+               });
+               
+               // 添加当前项目的活跃状态
+               this.classList.add('active');
+               
+               // 滚动到对应部分
+               const sectionId = this.getAttribute('data-section');
+               document.getElementById(sectionId).scrollIntoView({
+                   behavior: 'smooth'
+               });
+           });
+       });
+   </script>
+</body>
+</html>
